@@ -1,5 +1,22 @@
 # Lab 12 — Data Pipeline Automation
 
+Course submission by Faaid Sakhaa, based on the [course template](https://github.com/widy-cloud/lab12-pipeline-automation). The original lab instructions follow below.
+
+## Part E implementation
+
+| Model or task | Output |
+|---|---|
+| `mart_sales_region_month` | Revenue by customer region and month |
+| `mart_top5_products_per_category` | Up to five products per category ranked by revenue |
+| `mart_revenue_growth` | Month-over-month revenue growth, with no rate for the first month |
+| `mart_top_customers` | Customer spending and rank |
+| `accepted_values` | Checks product categories against the three allowed values |
+| `export_monthly_revenue` | Exports `data/export/monthly_revenue.csv` only after the quality checks and report succeed |
+
+After environment setup, run `make pipeline` and `make run-dag` from the repository root. To reproduce the scenarios, run `make new-day`, `make break`, then `make fix`, running `make run-dag` after **each** step. The run after `make break` is expected to fail at `dbt_test`, blocking both the report and the export. An older CSV, if present, remains unchanged.
+
+The submission was tested via the Airflow CLI on Ubuntu/WSL. Adding July increased the fact table from 241 to 286 rows. The orphan-customer test failed as expected, and the DAG recovered after the bad file was removed. The Part E run had 18 passing tests and one expected staging warning, with 62 rows exported after recovery.
+
 In **Practice 10** you wrote one Python script that did everything:
 read the CSVs, clean them with pandas, build a star schema in DuckDB,
 run quality checks and print a report. It worked, but **you** had to run it,
